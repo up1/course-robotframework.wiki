@@ -4,6 +4,10 @@
 * [Google Chrome Driver](https://chromedriver.storage.googleapis.com/index.html)
 * [Jenkins](https://jenkins.io/)
 * [Selenium Grid](https://www.seleniumhq.org/projects/grid/)
+* Text Editors
+  * [VS Code](https://code.visualstudio.com/)
+  * [Atom](https://ide.atom.io/)
+  * [Sublime Text](https://www.sublimetext.com/)
 
 ## Installation
 
