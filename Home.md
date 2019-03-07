@@ -7,14 +7,14 @@
 
 ## Installation
 
-Step 1 :: Install Python
+**Step 1 :: Install Python**
 Check in command line (cmd/terminal)
 ```
 $python -V
 Python <python version>
 ```
 
-Step 2 :: Install [pip](https://pypi.org/project/pip/) or Package Installer for Python
+**Step 2 :: Install [pip](https://pypi.org/project/pip/) or Package Installer for Python**
 Check in command line (cmd/terminal)
 ```
 $easy_install pip
@@ -39,7 +39,7 @@ $export PYTHON_HOME=<absolute path of your python installed path/directory>
 $export PATH=.:$PYTHON_HOME:$PYTHON_HOME\scripts:$PATH
 ```
 
-step 3 :: Install Robotframework
+**step 3 :: Install Robotframework**
 ```
 $pip install robotframework
 $robot
@@ -49,7 +49,7 @@ $robot
 Try --help for usage information.
 ```
 
-step 4 :: Install Robotframework libraries
+**step 4 :: Install Robotframework libraries**
 ```
 $pip install robotframework-seleniumlibrary
 ```
