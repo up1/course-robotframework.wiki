@@ -1,11 +1,12 @@
 ## Software requirements
-* [Python](https://www.python.org/downloads/)
-* [Robotframework](http://robotframework.org/)
-* [Google Chrome Driver](https://chromedriver.storage.googleapis.com/index.html)
-* [Jenkins](https://jenkins.io/)
-* [Selenium Grid](https://www.seleniumhq.org/projects/grid/)
+* [Python 3](https://www.python.org/downloads/)
+* [Robot Framework](http://robotframework.org/)
 * Text Editors
   * [VS Code](https://code.visualstudio.com/)
+* [Google Chrome Driver](https://chromedriver.storage.googleapis.com/index.html)
+* [Git client](https://git-scm.com/)
+* [Jenkins LTS (WAR file)](https://jenkins.io/)
+* [Selenium Grid](https://www.seleniumhq.org/projects/grid/)
 
 ## Installation
 
