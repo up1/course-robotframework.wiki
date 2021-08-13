@@ -14,7 +14,7 @@
 Check in command line (cmd/terminal)
 ```
 $python -V
-Python <python version>
+Python 3.x.x
 ```
 
 **Step 2 :: Install [pip](https://pypi.org/project/pip/) or Package Installer for Python**
@@ -22,7 +22,7 @@ Check in command line (cmd/terminal)
 ```
 $easy_install pip
 $pip -V
-pip <python version>
+pip 2x.x.x
 ```
 
 ### When you got problem 
