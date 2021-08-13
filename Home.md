@@ -7,6 +7,7 @@
 * [Git client](https://git-scm.com/)
 * [Jenkins LTS (WAR file)](https://jenkins.io/)
 * [Selenium Grid](https://www.seleniumhq.org/projects/grid/)
+* [Postman](https://www.postman.com/)
 
 ## Installation
 
