@@ -1,5 +1,5 @@
 ## Software requirements
-* [Python 3](https://www.python.org/downloads/)
+* [Python 3.12](https://www.python.org/downloads/)
 * [Robot Framework](http://robotframework.org/)
 * Text Editors
   * [VS Code](https://code.visualstudio.com/)
@@ -15,7 +15,7 @@
 Check in command line (cmd/terminal)
 ```
 $python -V
-Python 3.x.x
+Python 3.12.7
 ```
 
 **Step 2 :: Install [pip](https://pypi.org/project/pip/) or Package Installer for Python**
