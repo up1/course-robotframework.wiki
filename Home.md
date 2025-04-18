@@ -1,5 +1,5 @@
 ## Software requirements
-* [Python 3.12](https://www.python.org/downloads/)
+* [Python 3.12+](https://www.python.org/downloads/)
 * [Robot Framework](http://robotframework.org/)
 * Text Editors
   * [VS Code](https://code.visualstudio.com/)
