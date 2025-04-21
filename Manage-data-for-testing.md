@@ -354,7 +354,6 @@ $pip install psycopg2-binary
 ### Connect to PostgreSQL
 ```
 *** Settings ***
-*** Settings ***
 Library       DatabaseLibrary
 Test Setup    Connect To PostgreSQL DB
 Test Teardown    Disconnect From Database
