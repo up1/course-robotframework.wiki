@@ -6,6 +6,8 @@
 
 ## 1. Test data in Robot framework
 * Working with [Test template](https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#test-templates)
+
+
 ```
 *** Settings ***
 Library    SeleniumLibrary
@@ -221,4 +223,14 @@ $python demo.py Register-data-test.xlsx
 
 ## 5. Working with Database
 * [Database Library](https://github.com/MarketSquare/Robotframework-Database-Library)
+
+### Install
+```
+$pip install robotframework-databaselibrary -U
+$pip install psycopg2-binary
+```
+
+### Connect to PostgreSQL
+```
+```
 
