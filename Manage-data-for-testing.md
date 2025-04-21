@@ -219,9 +219,130 @@ if __name__ == "__main__":
 Run
 ```
 $python demo.py Register-data-test.xlsx
+
 ```
 
-## 5. Working with Database
+## 5. Create test report with Microsoft Word 2007+
+* [python-docx](https://pypi.org/project/python-docx/)
+```
+$pip install python-docx
+```
+
+Code example
+```
+import xml.etree.ElementTree as ET
+from docx import Document
+from docx.shared import Pt, RGBColor, Inches
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from datetime import datetime
+
+def create_test_results_doc(xml_file_path, output_doc_path):
+    # Parse the XML file
+    tree = ET.parse(xml_file_path)
+    root = tree.getroot()
+    
+    # Get suite information
+    suite = root.find('.//suite')
+    suite_name = suite.get('name')
+    
+    # Get test information
+    tests = suite.findall('.//test')
+    
+    # Create Document
+    doc = Document()
+    
+    # Add title
+    title = doc.add_heading('Robot Framework Test Results', 0)
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    
+    # Add report metadata
+    doc.add_paragraph(f'Report generated: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}')
+    doc.add_paragraph(f'Suite: {suite_name}')
+    
+    # Add summary section
+    doc.add_heading('Summary', level=1)
+    
+    # Count passed and failed tests
+    passed = sum(1 for test in tests if test.find('status').get('status') == 'PASS')
+    failed = sum(1 for test in tests if test.find('status').get('status') == 'FAIL')
+    
+    # Create summary table
+    summary_table = doc.add_table(rows=1, cols=3)
+    summary_table.style = 'Table Grid'
+    
+    # Add header row
+    header_cells = summary_table.rows[0].cells
+    header_cells[0].text = 'Total Tests'
+    header_cells[1].text = 'Passed'
+    header_cells[2].text = 'Failed'
+    
+    # Add data row
+    row_cells = summary_table.add_row().cells
+    row_cells[0].text = str(len(tests))
+    row_cells[1].text = str(passed)
+    row_cells[2].text = str(failed)
+    
+    # Add space after summary
+    doc.add_paragraph()
+    
+    # Add detailed test results section
+    doc.add_heading('Test Details', level=1)
+    
+    # Create test details table
+    details_table = doc.add_table(rows=1, cols=3)
+    details_table.style = 'Table Grid'
+    
+    # Set column widths
+    for cell in details_table.rows[0].cells:
+        cell.width = Inches(2.0)
+    
+    # Add header row
+    header_cells = details_table.rows[0].cells
+    header_cells[0].text = 'Test Name'
+    header_cells[1].text = 'Status'
+    header_cells[2].text = 'Message'
+    
+    # Add test rows
+    for test in tests:
+        test_name = test.get('name')
+        status = test.find('status')
+        status_value = status.get('status')
+        
+        # Get error message if any
+        message = ""
+        if status_value == "FAIL":
+            message = status.text
+        
+        # Add row
+        row_cells = details_table.add_row().cells
+        row_cells[0].text = test_name
+        row_cells[1].text = status_value
+        row_cells[2].text = message
+        
+        # Color code status
+        if status_value == "PASS":
+            for paragraph in row_cells[1].paragraphs:
+                for run in paragraph.runs:
+                    run.font.color.rgb = RGBColor(0, 128, 0)  # Green
+        else:
+            for paragraph in row_cells[1].paragraphs:
+                for run in paragraph.runs:
+                    run.font.color.rgb = RGBColor(255, 0, 0)  # Red
+    
+    # Save the document
+    doc.save(output_doc_path)
+    
+    return output_doc_path
+
+if __name__ == "__main__":
+    xml_file_path = "output.xml"
+    output_doc_path = "test_results.docx"
+    
+    doc_path = create_test_results_doc(xml_file_path, output_doc_path)
+    print(f"Test results document created: {doc_path}")
+```
+
+## 6. Working with Database
 * [Database Library](https://github.com/MarketSquare/Robotframework-Database-Library)
 
 ### Install
