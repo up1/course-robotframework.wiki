@@ -233,6 +233,7 @@ $pip install psycopg2-binary
 ### Connect to PostgreSQL
 ```
 *** Settings ***
+*** Settings ***
 Library       DatabaseLibrary
 Test Setup    Connect To PostgreSQL DB
 Test Teardown    Disconnect From Database
@@ -250,6 +251,7 @@ Initialize DB
     Execute Sql String    INSERT INTO users (name, age, phone, email, password, address) VALUES ('somkiat', 30, '0823456789', 'somkiat', 'password123', 'Bangkok')
 
 Get All users
+    Check Row Count    select name, age from users    ==   1
     ${Rows}=    Query    select name, age from users
     Should Be Equal    ${Rows}[0][0]    somkiat    
     Should Be Equal    ${Rows}[0][1]    ${30}
