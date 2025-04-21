@@ -110,3 +110,110 @@ Register process
     Maximize Browser Window
 ```
 
+## 3. Update test status to Microsoft Excel (XLS/XLSX)
+* [Working with](openpyxl)
+
+### Install 
+```
+$pip list openpyxl
+```
+
+### Code example
+```
+from robot.api.deco import keyword
+
+ROBOT_LIBRARY_VERSION = '0.1'
+ROBOT_AUTO_KEYWORDS = False
+
+@keyword
+def update_test_status(file_name, test_name, status):
+    import openpyxl as xl
+    wb = xl.load_workbook(file_name)
+    sheet = wb.active
+    row_number = 1
+    for row in sheet.iter_rows(min_row=2, values_only=True):
+        if row[0] == test_name:
+            sheet.cell(row=row_number + 1, column=11).value = status
+            wb.save(file_name)
+            break
+        row_number += 1
+    wb.close()
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) != 4:
+        print("Usage: python update_excel.py <file_name> <test_name> <status>")
+        sys.exit(1)
+    file_name = sys.argv[1]
+    test_name = sys.argv[2]
+    status = sys.argv[3]
+    update_test_status(file_name, test_name, status)
+```
+
+### Run 
+```
+$python update_excel.py Register-data-test.xlsx "Case 01" pass
+
+$python update_excel.py Register-data-test.xlsx "Case 02" failure
+```
+
+## 4. Read test result from robot framework and update in excel file
+
+File `demo.py`
+```
+import openpyxl as xl
+
+import xml.etree.ElementTree as ET
+
+def parse_robot_output(xml_file="output.xml"):
+    # Parse the XML file
+    tree = ET.parse(xml_file)
+    root = tree.getroot()
+    
+    # Find all test elements
+    tests = root.findall('.//test')
+    
+    print("Test Results:")
+    print("-" * 50)
+    
+    # Loop through each test and get name and status
+    results = []
+    for test in tests:
+        test_name = test.get('name')
+        status_element = test.find('status')
+        status_value = status_element.get('status') if status_element is not None else "UNKNOWN"
+        
+        print(f"Test: {test_name}")
+        print(f"Status: {status_value}")
+        print("-" * 50)
+        results.append((test_name, status_value))
+    return results
+
+def update_test_status(file_name, test_name, status):
+    wb = xl.load_workbook(file_name)
+    sheet = wb.active
+    row_number = 1
+    for row in sheet.iter_rows(min_row=2, values_only=True):
+        if row[0] == test_name:
+            sheet.cell(row=row_number + 1, column=11).value = status
+            wb.save(file_name)
+            break
+        row_number += 1
+    wb.close()
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) != 2:
+        print("Usage: python 3-update_test_result.py <file_name>")
+        sys.exit(1)
+    file_name = sys.argv[1]
+    results = parse_robot_output()
+    for test_name, status_value in results:
+        update_test_status(file_name, test_name, status_value)
+```
+
+Run
+```
+$python demo.py Register-data-test.xlsx
+```
+
