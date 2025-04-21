@@ -1,6 +1,8 @@
 # Manage data for testing
 * Test data in Robot framework
 * Microsoft Excel (XLS/XLSX)
+* Working with Database
+  * PostgreSQL
 
 ## 1. Test data in Robot framework
 * Working with [Test template](https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#test-templates)
@@ -216,4 +218,7 @@ Run
 ```
 $python demo.py Register-data-test.xlsx
 ```
+
+## 5. Working with Database
+* [Database Library](https://github.com/MarketSquare/Robotframework-Database-Library)
 
