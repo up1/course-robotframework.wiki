@@ -232,5 +232,38 @@ $pip install psycopg2-binary
 
 ### Connect to PostgreSQL
 ```
+*** Settings ***
+Library       DatabaseLibrary
+Test Setup    Connect To PostgreSQL DB
+Test Teardown    Disconnect From Database
+
+*** Variables ***
+${CREATE_TABLE_SQL}   CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, age INT NOT NULL, phone VARCHAR(15) NOT NULL, email VARCHAR(100) NOT NULL, password VARCHAR(100) NOT NULL, address TEXT NOT NULL);
+
+*** Test Cases ***
+Initialize DB
+    # Create Table in postgresql
+    Execute Sql String    ${CREATE_TABLE_SQL} 
+    # Delete Test Data
+    Execute Sql String    DELETE FROM users
+    # Insert Test Data
+    Execute Sql String    INSERT INTO users (name, age, phone, email, password, address) VALUES ('somkiat', 30, '0823456789', 'somkiat', 'password123', 'Bangkok')
+
+Get All users
+    ${Rows}=    Query    select name, age from users
+    Should Be Equal    ${Rows}[0][0]    somkiat    
+    Should Be Equal    ${Rows}[0][1]    ${30}
+
+    
+*** Keywords ***
+Connect To PostgreSQL DB
+    Connect To Database
+    ...    psycopg2
+    ...    db_name=demodb
+    ...    db_user=user01
+    ...    db_password=password01
+    ...    db_host=127.0.0.1
+    ...    db_port=5432
+    ...    sslmode=disable
 ```
 
