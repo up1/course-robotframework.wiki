@@ -2,7 +2,7 @@
 * Test data in Robot framework
 * Microsoft Excel (XLS/XLSX)
 * Working with Database
-  * PostgreSQL
+  * [PostgreSQL](https://www.postgresql.org/)
 
 ## 1. Test data in Robot framework
 * Working with [Test template](https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#test-templates)
