@@ -344,6 +344,7 @@ if __name__ == "__main__":
 
 ## 6. Working with Database
 * [Database Library](https://github.com/MarketSquare/Robotframework-Database-Library)
+* [Working with PostgreSQL :: Psycopg library](https://www.psycopg.org/docs/install.html#quick-install)
 
 ### Install
 ```
