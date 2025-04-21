@@ -49,7 +49,8 @@ Register process
 ```
 
 ## 2. Working with [DataDriver for Robot Framework](https://github.com/Snooz82/robotframework-datadriver)
-* Working wih file XLS/XLSX
+* Working with file XLS/XLSX
+  * [Example file](https://docs.google.com/spreadsheets/d/1LB2DCgsIpKZ9elBGFNf-bdL2LmaPc-e4EBtVUwc3aBg/edit?usp=sharing)
 
 ### Install
 ```
