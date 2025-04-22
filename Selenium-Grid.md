@@ -28,3 +28,11 @@ Run
 ```
 $docker compose up -d --scale chrome=5
 ```
+
+## Send request to selenium grid
+```
+Open Browser    url=http://188.166.229.149:8000/    
+...    browser=chrome   
+...    options=add_experimental_option("detach", True)
+...    remote_url=http://localhost:4444/wd/hub
+```
