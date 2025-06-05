@@ -3,7 +3,7 @@
 * [Robot Framework](http://robotframework.org/)
 * Text Editors
   * [VS Code](https://code.visualstudio.com/)
-* [Google Chrome Driver](https://chromedriver.storage.googleapis.com/index.html)
+* [Google Chrome Driver](https://googlechromelabs.github.io/chrome-for-testing/)
 * [Git client](https://git-scm.com/)
 * [Jenkins LTS (WAR file)](https://jenkins.io/)
 * [Selenium Grid](https://www.seleniumhq.org/projects/grid/)
